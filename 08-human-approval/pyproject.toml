@@ -19,3 +19,9 @@ dev = [
 [tool.pytest.ini_options]
 pythonpath = ["server"]
 testpaths = ["tests"]
+
+# cryptography 49+ has no ready-made build for Intel Macs, so stay below it there.
+[tool.uv]
+constraint-dependencies = [
+    "cryptography<49; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+]
